@@ -1,4 +1,10 @@
 {
+  "KANBAN": {
+    "TITLE": "Kanban",
+    "COLUMN_EMPTY_STATE": "No conversations in this stage",
+    "NO_ATTRIBUTE_DEFINED": "Create a conversation custom attribute with key \"funnel_stage\" and type \"List\" in Settings > Custom Attributes to start using the Kanban board.",
+    "MOVE_ERROR": "Couldn't move the conversation. Please try again."
+  },
   "CHAT_LIST": {
     "LOADING": "Fetching conversations",
     "LOAD_MORE_CONVERSATIONS": "Load more conversations",

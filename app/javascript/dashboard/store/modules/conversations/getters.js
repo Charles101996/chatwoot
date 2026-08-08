@@ -176,6 +176,19 @@ const getters = {
   getCopilotAssistant: _state => {
     return _state.copilotAssistant;
   },
+
+  // Groups already-fetched conversations by the value of a conversation
+  // custom attribute (e.g. `funnel_stage`), for use by board/kanban style views.
+  getKanbanConversations: _state => attributeKey => {
+    return _state.allConversations.reduce((grouped, conversation) => {
+      const stageValue = conversation.custom_attributes?.[attributeKey];
+      if (!stageValue) return grouped;
+
+      if (!grouped[stageValue]) grouped[stageValue] = [];
+      grouped[stageValue].push(conversation);
+      return grouped;
+    }, {});
+  },
 };
 
 export default getters;
